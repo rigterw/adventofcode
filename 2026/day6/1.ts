@@ -13,7 +13,6 @@ export function main(input: string[]): any {
         node.init(data[1].split(','));
     }
 
-    const edgeDepthSearch: Node[] = [];
     let cornerDepthSearch: Node[] = [];
     for (const node of Object.values(graph)) {
         if (node.neighbours.length == 2) {
@@ -47,7 +46,6 @@ export function main(input: string[]): any {
 class Node {
     id = -1;
     depth = Infinity;
-    edgeDepth = -1;
 
     neighbours: Node[] = [];
 
@@ -80,15 +78,6 @@ class Node {
         }
 
         this.depth = newDepth;
-        return this.neighbours;
-    }
-
-    updateEdgeDepth(newDepth: number) {
-        if (this.edgeDepth <= newDepth) {
-            return []
-        }
-
-        this.edgeDepth = newDepth;
         return this.neighbours;
     }
 }
